@@ -66,11 +66,84 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get substancesEmpty =>
-      'Le catalogue substances arrivera ici (données PsychonautWiki).';
+      'Aucune substance ne correspond à ta recherche.';
 
   @override
   String get substancesAttribution =>
       'Données substances © contributeurs PsychonautWiki (CC BY 4.0)';
+
+  @override
+  String get substanceDetailDisclaimer =>
+      'Plages de référence uniquement — pas un calculateur de dose ni un avis médical. Chacun réagit différemment.';
+
+  @override
+  String get substanceSectionSummary => 'Résumé';
+
+  @override
+  String get substanceSectionRoutes => 'Voies d’administration';
+
+  @override
+  String get substanceSectionDose => 'Plages de dose';
+
+  @override
+  String get substanceSectionDuration => 'Durée';
+
+  @override
+  String get substanceSectionInteractions => 'Interactions';
+
+  @override
+  String get substanceSectionTolerance => 'Tolérance';
+
+  @override
+  String get substanceSectionEffects => 'Effets';
+
+  @override
+  String get substanceDangerous => 'Dangereuses';
+
+  @override
+  String get substanceUnsafe => 'Risquées';
+
+  @override
+  String get substanceUncertain => 'Incertaines';
+
+  @override
+  String get substanceThreshold => 'Seuil';
+
+  @override
+  String get substanceLight => 'Légère';
+
+  @override
+  String get substanceCommon => 'Courante';
+
+  @override
+  String get substanceStrong => 'Forte';
+
+  @override
+  String get substanceHeavy => 'Très forte';
+
+  @override
+  String get substanceOnset => 'Début';
+
+  @override
+  String get substanceComeup => 'Montée';
+
+  @override
+  String get substancePeak => 'Pic';
+
+  @override
+  String get substanceOffset => 'Descente';
+
+  @override
+  String get substanceTotal => 'Total';
+
+  @override
+  String get substanceAfterglow => 'Afterglow';
+
+  @override
+  String get substanceNoData => 'Pas de données pour cette section.';
+
+  @override
+  String get substanceAlsoKnownAs => 'Aussi appelé';
 
   @override
   String get settingsTitle => 'Réglages';

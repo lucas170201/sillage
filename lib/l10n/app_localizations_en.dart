@@ -65,12 +65,84 @@ class AppLocalizationsEn extends AppLocalizations {
   String get substancesSearch => 'Search substances';
 
   @override
-  String get substancesEmpty =>
-      'Substance catalogue will load here (PsychonautWiki data).';
+  String get substancesEmpty => 'No substances match your search.';
 
   @override
   String get substancesAttribution =>
       'Substance data © PsychonautWiki contributors (CC BY 4.0)';
+
+  @override
+  String get substanceDetailDisclaimer =>
+      'Reference ranges only — not a dosage calculator or medical advice. Everyone reacts differently.';
+
+  @override
+  String get substanceSectionSummary => 'Summary';
+
+  @override
+  String get substanceSectionRoutes => 'Routes of administration';
+
+  @override
+  String get substanceSectionDose => 'Dose ranges';
+
+  @override
+  String get substanceSectionDuration => 'Duration';
+
+  @override
+  String get substanceSectionInteractions => 'Interactions';
+
+  @override
+  String get substanceSectionTolerance => 'Tolerance';
+
+  @override
+  String get substanceSectionEffects => 'Effects';
+
+  @override
+  String get substanceDangerous => 'Dangerous';
+
+  @override
+  String get substanceUnsafe => 'Unsafe';
+
+  @override
+  String get substanceUncertain => 'Uncertain';
+
+  @override
+  String get substanceThreshold => 'Threshold';
+
+  @override
+  String get substanceLight => 'Light';
+
+  @override
+  String get substanceCommon => 'Common';
+
+  @override
+  String get substanceStrong => 'Strong';
+
+  @override
+  String get substanceHeavy => 'Heavy';
+
+  @override
+  String get substanceOnset => 'Onset';
+
+  @override
+  String get substanceComeup => 'Comeup';
+
+  @override
+  String get substancePeak => 'Peak';
+
+  @override
+  String get substanceOffset => 'Offset';
+
+  @override
+  String get substanceTotal => 'Total';
+
+  @override
+  String get substanceAfterglow => 'Afterglow';
+
+  @override
+  String get substanceNoData => 'No data for this section.';
+
+  @override
+  String get substanceAlsoKnownAs => 'Also known as';
 
   @override
   String get settingsTitle => 'Settings';
