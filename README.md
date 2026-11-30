@@ -52,7 +52,7 @@ This downloads PsychonautWiki semantic data (CC BY 4.0) into
 
 ### iOS / TestFlight
 
-See [docs/TESTFLIGHT.md](docs/TESTFLIGHT.md) for a beginner walkthrough
+See [docs/DEBUTANT_MAC_TESTFLIGHT.md](docs/DEBUTANT_MAC_TESTFLIGHT.md) (débutant) or [docs/TESTFLIGHT.md](docs/TESTFLIGHT.md) for a beginner walkthrough
 (Mac required — Apple Developer Program + App Store Connect).
 
 ### Publish this repo to GitHub (maintainer)
