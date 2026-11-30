@@ -16,6 +16,7 @@ analyzer:
     - ios/**
     - linux/**
     - lib/l10n/app_localizations*.dart
+    - web/**
   errors:
     deprecated_member_use: ignore
 

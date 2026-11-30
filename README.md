@@ -50,6 +50,11 @@ python3 tool/fetch_substances.py
 This downloads PsychonautWiki semantic data (CC BY 4.0) into
 `assets/substances/catalogue.json`. See `NOTICE`.
 
+### iOS / TestFlight
+
+See [docs/TESTFLIGHT.md](docs/TESTFLIGHT.md) for a beginner walkthrough
+(Mac required — Apple Developer Program + App Store Connect).
+
 ### Publish this repo to GitHub (maintainer)
 
 1. Authenticate the GitHub CLI: `gh auth login`

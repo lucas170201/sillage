@@ -1,10 +1,6 @@
-import 'dart:io';
-
 import 'package:drift/drift.dart';
-import 'package:drift/native.dart';
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
 import 'package:sillage/core/privacy/privacy_invariant.dart';
+import 'package:sillage/data/journal/journal_connection.dart';
 
 part 'journal_database.g.dart';
 
@@ -38,7 +34,7 @@ class Ingestions extends Table {
 
 @DriftDatabase(tables: [Experiences, Ingestions])
 class JournalDatabase extends _$JournalDatabase {
-  JournalDatabase() : super(_openConnection());
+  JournalDatabase() : super(openJournalConnection());
 
   JournalDatabase.forTesting(super.e);
 
@@ -98,38 +94,5 @@ class JournalDatabase extends _$JournalDatabase {
           },
       ],
     };
-  }
-}
-
-LazyDatabase _openConnection() {
-  return LazyDatabase(() async {
-    PrivacyInvariant.assertJournalStaysLocal();
-    final dir = await getApplicationSupportDirectory();
-    final file = File(p.join(dir.path, PrivacyInvariant.journalDbFileName));
-    await _excludeFromOsCloudBackup(file);
-    return NativeDatabase.createInBackground(file);
-  });
-}
-
-/// Best-effort: keep journal out of iCloud / similar OS backups.
-Future<void> _excludeFromOsCloudBackup(File file) async {
-  if (!file.existsSync()) {
-    await file.parent.create(recursive: true);
-    await file.create();
-  }
-  if (Platform.isIOS) {
-    try {
-      final result = await Process.run('xattr', [
-        '-w',
-        'com.apple.MobileBackup',
-        '1',
-        file.path,
-      ]);
-      if (result.exitCode != 0) {
-        // Ignore on simulator / missing xattr; Dart path still local.
-      }
-    } catch (_) {
-      // No-op on hosts without xattr.
-    }
   }
 }
