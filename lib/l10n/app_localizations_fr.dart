@@ -59,6 +59,98 @@ class AppLocalizationsFr extends AppLocalizations {
   String get journalAdd => 'Nouvelle expérience';
 
   @override
+  String get journalAddIngestion => 'Ajouter une ingestion';
+
+  @override
+  String get journalPickSubstance => 'Choisir une substance';
+
+  @override
+  String get journalSubstance => 'Substance';
+
+  @override
+  String get journalRoute => 'Voie';
+
+  @override
+  String get journalDose => 'Dose';
+
+  @override
+  String get journalDoseHint => 'Optionnel';
+
+  @override
+  String get journalDoseReferenceOnly =>
+      'Montant optionnel pour tes notes uniquement — pas un calculateur de dose.';
+
+  @override
+  String get journalTime => 'Heure';
+
+  @override
+  String get journalNotes => 'Notes';
+
+  @override
+  String get journalNotesHint => 'Notes optionnelles';
+
+  @override
+  String get journalTitle => 'Titre';
+
+  @override
+  String get journalSave => 'Enregistrer';
+
+  @override
+  String get journalCancel => 'Annuler';
+
+  @override
+  String get journalEdit => 'Modifier';
+
+  @override
+  String get journalDelete => 'Supprimer';
+
+  @override
+  String get journalDeleteConfirm =>
+      'Supprimer cette expérience et toutes ses ingestions de ce téléphone ?';
+
+  @override
+  String get journalDeleteIngestion => 'Supprimer l’ingestion';
+
+  @override
+  String get journalDeleteIngestionConfirm =>
+      'Retirer cette ingestion de l’expérience ?';
+
+  @override
+  String get journalIngestions => 'Ingestions';
+
+  @override
+  String get journalNoIngestions => 'Aucune ingestion pour l’instant.';
+
+  @override
+  String get journalMissingExperience => 'Cette expérience a été supprimée.';
+
+  @override
+  String get journalNeedSubstance => 'Choisis une substance pour continuer.';
+
+  @override
+  String get journalInvalidDose =>
+      'Entre un nombre valide pour la dose, ou laisse vide.';
+
+  @override
+  String get journalLogHint =>
+      'Log rapide — substance, voie, dose optionnelle, heure. Tout reste sur ce téléphone.';
+
+  @override
+  String get journalDetailDisclaimer =>
+      'Notes personnelles uniquement. Pas un avis médical. Les plages de la fiche Substances ne sont pas un calculateur de dose.';
+
+  @override
+  String journalIngestionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ingestions',
+      one: '1 ingestion',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get substancesTitle => 'Substances';
 
   @override
@@ -176,10 +268,49 @@ class AppLocalizationsFr extends AppLocalizations {
       'Sillage est open source (Apache-2.0). Données sémantiques PsychonautWiki sous CC BY 4.0.';
 
   @override
+  String get settingsOpenCredits => 'Ouvrir les crédits';
+
+  @override
   String get settingsLanguage => 'Langue';
 
   @override
   String get settingsLanguageSystem => 'Système';
+
+  @override
+  String get creditsTitle => 'Crédits';
+
+  @override
+  String get creditsAppTitle => 'Sillage';
+
+  @override
+  String get creditsAppBody =>
+      'Logiciel open source sous licence Apache 2.0. Non affilié à PsychonautWiki ni à PsychonautWiki Journal.';
+
+  @override
+  String get creditsPwTitle => 'Données PsychonautWiki';
+
+  @override
+  String get creditsPwBody =>
+      'Les données sémantiques de substances sont embarquées hors ligne et attribuées sous Creative Commons Attribution 4.0 (CC BY 4.0). Les rapports d’expérience personnels et fichiers utilisateurs ne sont pas inclus.';
+
+  @override
+  String get creditsPwCopyrights => 'Copyrights PsychonautWiki';
+
+  @override
+  String get creditsCcBy => 'Licence CC BY 4.0';
+
+  @override
+  String get creditsBifrost => 'API Bifrost';
+
+  @override
+  String get creditsLinkCopied => 'Lien copié';
+
+  @override
+  String get creditsDisclaimerTitle => 'Pas un avis médical';
+
+  @override
+  String get creditsDisclaimerBody =>
+      'Sillage est un journal personnel de réduction des risques pour adultes (18+). Il ne diagnostique, traite, guérit ni ne prévient aucune pathologie. Les infos peuvent être incomplètes ou inexactes. En urgence, contacte les services d’urgence locaux.';
 
   @override
   String get comingSoon => 'Bientôt, prochaine étape';

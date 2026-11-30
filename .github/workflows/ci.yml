@@ -29,11 +29,14 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Install SQLite (Drift native tests)
+        run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
+
       - name: Pub get
         run: flutter pub get
 
       - name: Generate Drift code
-        run: dart run build_runner build
+        run: dart run build_runner build --delete-conflicting-outputs
 
       - name: Analyze
         run: flutter analyze --fatal-infos

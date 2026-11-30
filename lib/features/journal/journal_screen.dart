@@ -1,6 +1,9 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sillage/data/journal/journal_providers.dart';
+import 'package:sillage/features/journal/experience_detail_screen.dart';
+import 'package:sillage/features/journal/log_ingestion_screen.dart';
 import 'package:sillage/l10n/app_localizations.dart';
 
 class JournalScreen extends ConsumerWidget {
@@ -15,9 +18,17 @@ class JournalScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navJournal)),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(l10n.comingSoon)),
+        onPressed: () async {
+          final id = await Navigator.of(context).push<String>(
+            MaterialPageRoute(
+              builder: (_) => const LogIngestionScreen(),
+            ),
+          );
+          if (id == null || !context.mounted) return;
+          await Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => ExperienceDetailScreen(experienceId: id),
+            ),
           );
         },
         icon: const Icon(Icons.add),
@@ -42,6 +53,18 @@ class JournalScreen extends ConsumerWidget {
                     l10n.journalEmptyBody,
                     style: theme.textTheme.bodyLarge,
                   ),
+                  const SizedBox(height: 24),
+                  FilledButton.icon(
+                    onPressed: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const LogIngestionScreen(),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.add),
+                    label: Text(l10n.journalAdd),
+                  ),
                 ],
               ),
             );
@@ -51,16 +74,29 @@ class JournalScreen extends ConsumerWidget {
             itemCount: items.length,
             separatorBuilder: (_, _) => const SizedBox(height: 8),
             itemBuilder: (context, index) {
-              final e = items[index];
+              final item = items[index];
+              final e = item.experience;
+              final subtitleParts = <String>[
+                DateFormat.yMMMd().add_Hm().format(e.startedAt.toLocal()),
+                if (item.ingestions.isNotEmpty)
+                  l10n.journalIngestionCount(item.ingestions.length),
+              ];
               return ListTile(
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
                 ),
                 tileColor: theme.cardTheme.color,
-                title: Text(
-                  e.title.isEmpty ? l10n.navJournal : e.title,
-                ),
-                subtitle: Text(e.startedAt.toLocal().toString()),
+                title: Text(item.primaryLabel),
+                subtitle: Text(subtitleParts.join(' · ')),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          ExperienceDetailScreen(experienceId: e.id),
+                    ),
+                  );
+                },
               );
             },
           );

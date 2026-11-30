@@ -7,6 +7,16 @@ final journalDatabaseProvider = Provider<JournalDatabase>((ref) {
   return db;
 });
 
-final experiencesProvider = FutureProvider<List<Experience>>((ref) {
-  return ref.watch(journalDatabaseProvider).watchRecentExperiences();
+final experiencesProvider = StreamProvider<List<ExperienceListItem>>((ref) {
+  return ref.watch(journalDatabaseProvider).watchExperienceList();
+});
+
+final experienceProvider =
+    StreamProvider.autoDispose.family<Experience?, String>((ref, id) {
+  return ref.watch(journalDatabaseProvider).watchExperience(id);
+});
+
+final ingestionsProvider =
+    StreamProvider.autoDispose.family<List<Ingestion>, String>((ref, id) {
+  return ref.watch(journalDatabaseProvider).watchIngestionsFor(id);
 });
