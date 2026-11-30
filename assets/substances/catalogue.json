@@ -1,0 +1,27 @@
+{
+  "version": "0.1.0-placeholder",
+  "source": "PsychonautWiki",
+  "license": "CC BY 4.0",
+  "attribution": "Substance semantic data © PsychonautWiki contributors, licensed under CC BY 4.0. See NOTICE.",
+  "substances": [
+    {
+      "id": "placeholder-caffeine",
+      "name": "Caffeine",
+      "commonNames": ["Coffee", "Tea"],
+      "classes": ["Stimulant"]
+    },
+    {
+      "id": "placeholder-cannabis",
+      "name": "Cannabis",
+      "commonNames": ["Marijuana", "THC"],
+      "classes": ["Cannabinoid"]
+    },
+    {
+      "id": "placeholder-lsd",
+      "name": "LSD",
+      "commonNames": ["Acid", "Lucy"],
+      "classes": ["Psychedelic"]
+    }
+  ],
+  "note": "Placeholder entries for UI scaffolding only. Replace via Bifrost GraphQL pipeline with full CC BY 4.0 semantic dataset."
+}
