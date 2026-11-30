@@ -188,6 +188,162 @@ abstract class AppLocalizations {
   /// **'New experience'**
   String get journalAdd;
 
+  /// No description provided for @journalAddIngestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Add ingestion'**
+  String get journalAddIngestion;
+
+  /// No description provided for @journalPickSubstance.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a substance'**
+  String get journalPickSubstance;
+
+  /// No description provided for @journalSubstance.
+  ///
+  /// In en, this message translates to:
+  /// **'Substance'**
+  String get journalSubstance;
+
+  /// No description provided for @journalRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get journalRoute;
+
+  /// No description provided for @journalDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose'**
+  String get journalDose;
+
+  /// No description provided for @journalDoseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get journalDoseHint;
+
+  /// No description provided for @journalDoseReferenceOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional amount for your notes only — not a dosage calculator.'**
+  String get journalDoseReferenceOnly;
+
+  /// No description provided for @journalTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get journalTime;
+
+  /// No description provided for @journalNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get journalNotes;
+
+  /// No description provided for @journalNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional notes'**
+  String get journalNotesHint;
+
+  /// No description provided for @journalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get journalTitle;
+
+  /// No description provided for @journalSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get journalSave;
+
+  /// No description provided for @journalCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get journalCancel;
+
+  /// No description provided for @journalEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get journalEdit;
+
+  /// No description provided for @journalDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get journalDelete;
+
+  /// No description provided for @journalDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this experience and all its ingestions from this phone?'**
+  String get journalDeleteConfirm;
+
+  /// No description provided for @journalDeleteIngestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete ingestion'**
+  String get journalDeleteIngestion;
+
+  /// No description provided for @journalDeleteIngestionConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this ingestion from the experience?'**
+  String get journalDeleteIngestionConfirm;
+
+  /// No description provided for @journalIngestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingestions'**
+  String get journalIngestions;
+
+  /// No description provided for @journalNoIngestions.
+  ///
+  /// In en, this message translates to:
+  /// **'No ingestions yet.'**
+  String get journalNoIngestions;
+
+  /// No description provided for @journalMissingExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'This experience was removed.'**
+  String get journalMissingExperience;
+
+  /// No description provided for @journalNeedSubstance.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a substance to continue.'**
+  String get journalNeedSubstance;
+
+  /// No description provided for @journalInvalidDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number for the dose, or leave it empty.'**
+  String get journalInvalidDose;
+
+  /// No description provided for @journalLogHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick log — substance, route, optional dose, time. Everything stays on this phone.'**
+  String get journalLogHint;
+
+  /// No description provided for @journalDetailDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal notes only. Not medical advice. Reference ranges in the Substances tab are not a dosage calculator.'**
+  String get journalDetailDisclaimer;
+
+  /// No description provided for @journalIngestionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 ingestion} other{{count} ingestions}}'**
+  String journalIngestionCount(int count);
+
   /// No description provided for @substancesTitle.
   ///
   /// In en, this message translates to:
@@ -410,6 +566,12 @@ abstract class AppLocalizations {
   /// **'Sillage is open source (Apache-2.0). Substance semantic data from PsychonautWiki under CC BY 4.0.'**
   String get settingsCreditsBody;
 
+  /// No description provided for @settingsOpenCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Open credits'**
+  String get settingsOpenCredits;
+
   /// No description provided for @settingsLanguage.
   ///
   /// In en, this message translates to:
@@ -421,6 +583,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'System'**
   String get settingsLanguageSystem;
+
+  /// No description provided for @creditsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits'**
+  String get creditsTitle;
+
+  /// No description provided for @creditsAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sillage'**
+  String get creditsAppTitle;
+
+  /// No description provided for @creditsAppBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source software under the Apache License 2.0. Not affiliated with PsychonautWiki or PsychonautWiki Journal.'**
+  String get creditsAppBody;
+
+  /// No description provided for @creditsPwTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PsychonautWiki data'**
+  String get creditsPwTitle;
+
+  /// No description provided for @creditsPwBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Semantic substance data is included offline and attributed under Creative Commons Attribution 4.0 (CC BY 4.0). Personal experience reports and user-uploaded files are not included.'**
+  String get creditsPwBody;
+
+  /// No description provided for @creditsPwCopyrights.
+  ///
+  /// In en, this message translates to:
+  /// **'PsychonautWiki copyrights'**
+  String get creditsPwCopyrights;
+
+  /// No description provided for @creditsCcBy.
+  ///
+  /// In en, this message translates to:
+  /// **'CC BY 4.0 licence'**
+  String get creditsCcBy;
+
+  /// No description provided for @creditsBifrost.
+  ///
+  /// In en, this message translates to:
+  /// **'Bifrost API'**
+  String get creditsBifrost;
+
+  /// No description provided for @creditsLinkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get creditsLinkCopied;
+
+  /// No description provided for @creditsDisclaimerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not medical advice'**
+  String get creditsDisclaimerTitle;
+
+  /// No description provided for @creditsDisclaimerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sillage is for personal harm-reduction journaling by adults (18+). It does not diagnose, treat, cure, or prevent any condition. Information may be incomplete or inaccurate. In an emergency, contact local emergency services.'**
+  String get creditsDisclaimerBody;
 
   /// No description provided for @comingSoon.
   ///

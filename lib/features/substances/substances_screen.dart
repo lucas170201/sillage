@@ -1,32 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:sillage/data/substances/substance_models.dart';
-import 'package:sillage/data/substances/substance_repository.dart';
+import 'package:sillage/data/substances/substance_providers.dart';
 import 'package:sillage/features/substances/substance_detail_screen.dart';
 import 'package:sillage/l10n/app_localizations.dart';
-
-final substanceRepoProvider = Provider((ref) => SubstanceRepository());
-
-class SubstanceQuery extends Notifier<String> {
-  @override
-  String build() => '';
-
-  void setQuery(String value) => state = value;
-}
-
-final substanceQueryProvider =
-    NotifierProvider<SubstanceQuery, String>(SubstanceQuery.new);
-
-final substanceSearchProvider =
-    FutureProvider.autoDispose<List<SubstanceSummary>>((ref) {
-  final q = ref.watch(substanceQueryProvider);
-  return ref.watch(substanceRepoProvider).search(q);
-});
-
-final substanceCatalogueMetaProvider =
-    FutureProvider.autoDispose<SubstanceCatalogue>((ref) {
-  return ref.watch(substanceRepoProvider).load();
-});
 
 class SubstancesScreen extends ConsumerWidget {
   const SubstancesScreen({super.key});

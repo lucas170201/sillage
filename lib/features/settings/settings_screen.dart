@@ -1,9 +1,10 @@
 import 'dart:convert';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sillage/data/journal/journal_providers.dart';
+import 'package:sillage/features/settings/credits_screen.dart';
 import 'package:sillage/l10n/app_localizations.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -49,6 +50,19 @@ class SettingsScreen extends ConsumerWidget {
           _Section(
             title: l10n.settingsCreditsTitle,
             body: l10n.settingsCreditsBody,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: FilledButton.tonal(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const CreditsScreen(),
+                    ),
+                  );
+                },
+                child: Text(l10n.settingsOpenCredits),
+              ),
+            ),
           ),
         ],
       ),
@@ -62,11 +76,12 @@ class SettingsScreen extends ConsumerWidget {
     final pretty = const JsonEncoder.withIndent('  ').convert(map);
     await Clipboard.setData(ClipboardData(text: pretty));
     if (!context.mounted) return;
+    final expCount = map['experiences'] is List
+        ? (map['experiences'] as List).length
+        : 0;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
-          '${l10n.settingsExport}: clipboard (${map['experiences'] is List ? (map['experiences'] as List).length : 0} exp.)',
-        ),
+        content: Text('${l10n.settingsExport}: clipboard ($expCount exp.)'),
       ),
     );
   }
