@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sillage/core/theme/sillage_motion.dart';
+import 'package:sillage/core/widgets/sillage_atmosphere.dart';
 import 'package:sillage/data/journal/journal_database.dart';
 import 'package:sillage/data/journal/journal_providers.dart';
 import 'package:sillage/features/journal/log_ingestion_screen.dart';
@@ -39,7 +41,10 @@ class ExperienceDetailScreen extends ConsumerWidget {
             ? l10n.navJournal
             : experience.title.trim();
 
-        return Scaffold(
+        return SillageAtmosphere(
+          intensity: 0.75,
+          child: Scaffold(
+          backgroundColor: Colors.transparent,
           appBar: AppBar(
             title: Text(title),
             actions: [
@@ -58,10 +63,8 @@ class ExperienceDetailScreen extends ConsumerWidget {
           floatingActionButton: FloatingActionButton.extended(
             onPressed: () async {
               await Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => LogIngestionScreen(
-                    experienceId: experienceId,
-                  ),
+                SillageMotion.fadeSlideRoute(
+                  page: LogIngestionScreen(experienceId: experienceId),
                 ),
               );
             },
@@ -69,29 +72,21 @@ class ExperienceDetailScreen extends ConsumerWidget {
             label: Text(l10n.journalAddIngestion),
           ),
           body: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 120),
+            physics: const BouncingScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(24, 8, 24, 120),
             children: [
               Text(
                 DateFormat.yMMMEd().add_Hm().format(experience.startedAt.toLocal()),
                 style: theme.textTheme.bodyMedium,
               ),
               if (experience.notes.trim().isNotEmpty) ...[
-                const SizedBox(height: 12),
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: theme.cardTheme.color,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(14),
-                    child: Text(
-                      experience.notes,
-                      style: theme.textTheme.bodyLarge,
-                    ),
-                  ),
+                const SizedBox(height: 14),
+                Text(
+                  experience.notes,
+                  style: theme.textTheme.bodyLarge,
                 ),
               ],
-              const SizedBox(height: 20),
+              const SizedBox(height: 28),
               Text(
                 l10n.journalIngestions,
                 style: theme.textTheme.titleLarge,
@@ -130,6 +125,7 @@ class ExperienceDetailScreen extends ConsumerWidget {
               ),
             ],
           ),
+        ),
         );
       },
     );
@@ -261,48 +257,42 @@ class _IngestionTile extends StatelessWidget {
         : '${_fmt(ingestion.dose!)}${ingestion.doseUnit == null ? '' : ' ${ingestion.doseUnit}'}';
     final time = DateFormat.Hm().format(ingestion.takenAt.toLocal());
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: theme.cardTheme.color,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: theme.colorScheme.onSurface.withValues(alpha: 0.06),
-        ),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 12, 4, 12),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  ingestion.substanceName,
+                  style: theme.textTheme.titleMedium?.copyWith(fontSize: 18),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  '$dose · ${ingestion.route} · $time',
+                  style: theme.textTheme.bodyMedium,
+                ),
+                if (ingestion.notes.trim().isNotEmpty) ...[
+                  const SizedBox(height: 6),
                   Text(
-                    ingestion.substanceName,
-                    style: theme.textTheme.titleMedium,
+                    ingestion.notes,
+                    style: theme.textTheme.bodySmall,
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '$dose · ${ingestion.route} · $time',
-                    style: theme.textTheme.bodyMedium,
-                  ),
-                  if (ingestion.notes.trim().isNotEmpty) ...[
-                    const SizedBox(height: 6),
-                    Text(
-                      ingestion.notes,
-                      style: theme.textTheme.bodySmall,
-                    ),
-                  ],
                 ],
-              ),
+              ],
             ),
-            IconButton(
-              onPressed: onDelete,
-              icon: const Icon(Icons.close),
+          ),
+          IconButton(
+            onPressed: onDelete,
+            icon: Icon(
+              Icons.close,
+              color: theme.colorScheme.onSurface.withValues(alpha: 0.45),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sillage/core/widgets/sillage_atmosphere.dart';
 import 'package:sillage/data/journal/journal_providers.dart';
 import 'package:sillage/data/substances/substance_models.dart';
 import 'package:sillage/data/substances/substance_providers.dart';
@@ -196,186 +197,190 @@ class _LogIngestionScreenState extends ConsumerState<LogIngestionScreen> {
     final isNew = widget.experienceId == null;
     final timeLabel = DateFormat.yMMMd().add_Hm().format(_takenAt);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(isNew ? l10n.journalAdd : l10n.journalAddIngestion),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 120),
-        children: [
-          Text(
-            l10n.journalLogHint,
-            style: theme.textTheme.bodyMedium,
-          ),
-          const SizedBox(height: 16),
-          Text(l10n.journalSubstance, style: theme.textTheme.titleMedium),
-          const SizedBox(height: 8),
-          Material(
-            color: theme.cardTheme.color,
-            borderRadius: BorderRadius.circular(14),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(14),
+    return SillageAtmosphere(
+      intensity: 0.85,
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(
+          title: Text(isNew ? l10n.journalAdd : l10n.journalAddIngestion),
+        ),
+        body: ListView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(24, 8, 24, 120),
+          children: [
+            Text(
+              l10n.journalLogHint,
+              style: theme.textTheme.bodyLarge?.copyWith(
+                color: theme.colorScheme.onSurface.withValues(alpha: 0.72),
+              ),
+            ),
+            const SizedBox(height: 28),
+            Text(l10n.journalSubstance, style: theme.textTheme.titleLarge),
+            const SizedBox(height: 10),
+            InkWell(
+              borderRadius: BorderRadius.circular(16),
               onTap: _saving ? null : _pickSubstance,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 18,
+              child: Ink(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16),
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.04),
                 ),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.science_outlined,
-                      color: theme.colorScheme.primary,
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        _substance?.name ?? l10n.journalPickSubstance,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          color: _substance == null
-                              ? theme.colorScheme.onSurface.withValues(
-                                  alpha: 0.55,
-                                )
-                              : null,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 18,
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.science_outlined,
+                        color: theme.colorScheme.primary,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          _substance?.name ?? l10n.journalPickSubstance,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontSize: 18,
+                            color: _substance == null
+                                ? theme.colorScheme.onSurface.withValues(
+                                    alpha: 0.45,
+                                  )
+                                : null,
+                          ),
                         ),
                       ),
-                    ),
-                    const Icon(Icons.chevron_right),
-                  ],
+                      Icon(
+                        Icons.chevron_right,
+                        color: theme.colorScheme.onSurface.withValues(
+                          alpha: 0.35,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(height: 20),
-          Text(l10n.journalRoute, style: theme.textTheme.titleMedium),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final route in _routes.take(12))
-                ChoiceChip(
-                  label: Text(route),
-                  selected: _route == route,
-                  onSelected: _saving
-                      ? null
-                      : (_) => setState(() {
-                            _route = route;
-                            final match = _detail?.roas
-                                .where((r) => r.name == route)
-                                .toList();
-                            final units = match != null && match.isNotEmpty
-                                ? match.first.dose?.units
-                                : null;
-                            if (units != null && units.trim().isNotEmpty) {
-                              _unit = units.trim();
-                            }
-                          }),
-                ),
-            ],
-          ),
-          const SizedBox(height: 20),
-          Text(l10n.journalDose, style: theme.textTheme.titleMedium),
-          const SizedBox(height: 8),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                flex: 2,
-                child: TextField(
-                  controller: _doseController,
-                  enabled: !_saving,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  decoration: InputDecoration(
-                    hintText: l10n.journalDoseHint,
-                    filled: true,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: BorderSide.none,
+            const SizedBox(height: 28),
+            Text(l10n.journalRoute, style: theme.textTheme.titleLarge),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final route in _routes.take(12))
+                  ChoiceChip(
+                    label: Text(route),
+                    selected: _route == route,
+                    selectedColor: theme.colorScheme.primary,
+                    labelStyle: TextStyle(
+                      color: _route == route
+                          ? theme.colorScheme.onPrimary
+                          : theme.colorScheme.onSurface,
+                      fontWeight: FontWeight.w600,
                     ),
+                    onSelected: _saving
+                        ? null
+                        : (_) => setState(() {
+                              _route = route;
+                              final match = _detail?.roas
+                                  .where((r) => r.name == route)
+                                  .toList();
+                              final units = match != null && match.isNotEmpty
+                                  ? match.first.dose?.units
+                                  : null;
+                              if (units != null && units.trim().isNotEmpty) {
+                                _unit = units.trim();
+                              }
+                            }),
                   ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: DropdownButtonFormField<String>(
-                  // ignore: deprecated_member_use
-                  value: _units.contains(_unit) ? _unit : _units.first,
-                  decoration: InputDecoration(
-                    filled: true,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: BorderSide.none,
-                    ),
-                  ),
-                  items: [
-                    for (final u in _units)
-                      DropdownMenuItem(value: u, child: Text(u)),
-                  ],
-                  onChanged: _saving
-                      ? null
-                      : (v) {
-                          if (v != null) setState(() => _unit = v);
-                        },
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            l10n.journalDoseReferenceOnly,
-            style: theme.textTheme.bodySmall,
-          ),
-          const SizedBox(height: 20),
-          Text(l10n.journalTime, style: theme.textTheme.titleMedium),
-          const SizedBox(height: 8),
-          OutlinedButton.icon(
-            onPressed: _saving ? null : _pickDateTime,
-            icon: const Icon(Icons.schedule),
-            label: Text(timeLabel),
-          ),
-          const SizedBox(height: 20),
-          Text(l10n.journalNotes, style: theme.textTheme.titleMedium),
-          const SizedBox(height: 8),
-          TextField(
-            controller: _notesController,
-            enabled: !_saving,
-            minLines: 2,
-            maxLines: 4,
-            decoration: InputDecoration(
-              hintText: l10n.journalNotesHint,
-              filled: true,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
-                borderSide: BorderSide.none,
-              ),
+              ],
             ),
-          ),
-          if (_error != null) ...[
-            const SizedBox(height: 16),
+            const SizedBox(height: 28),
+            Text(l10n.journalDose, style: theme.textTheme.titleLarge),
+            const SizedBox(height: 10),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  flex: 2,
+                  child: TextField(
+                    controller: _doseController,
+                    enabled: !_saving,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    decoration: InputDecoration(hintText: l10n.journalDoseHint),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: DropdownButtonFormField<String>(
+                    // ignore: deprecated_member_use
+                    value: _units.contains(_unit) ? _unit : _units.first,
+                    items: [
+                      for (final u in _units)
+                        DropdownMenuItem(value: u, child: Text(u)),
+                    ],
+                    onChanged: _saving
+                        ? null
+                        : (v) {
+                            if (v != null) setState(() => _unit = v);
+                          },
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
             Text(
-              _error!,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.error,
+              l10n.journalDoseReferenceOnly,
+              style: theme.textTheme.bodySmall,
+            ),
+            const SizedBox(height: 28),
+            Text(l10n.journalTime, style: theme.textTheme.titleLarge),
+            const SizedBox(height: 10),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: FilledButton.tonalIcon(
+                onPressed: _saving ? null : _pickDateTime,
+                icon: const Icon(Icons.schedule),
+                label: Text(timeLabel),
               ),
             ),
+            const SizedBox(height: 28),
+            Text(l10n.journalNotes, style: theme.textTheme.titleLarge),
+            const SizedBox(height: 10),
+            TextField(
+              controller: _notesController,
+              enabled: !_saving,
+              minLines: 2,
+              maxLines: 4,
+              decoration: InputDecoration(hintText: l10n.journalNotesHint),
+            ),
+            if (_error != null) ...[
+              const SizedBox(height: 16),
+              Text(
+                _error!,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.error,
+                ),
+              ),
+            ],
           ],
-        ],
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-          child: FilledButton(
-            onPressed: _saving ? null : _save,
-            child: _saving
-                ? const SizedBox(
-                    height: 22,
-                    width: 22,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Text(l10n.journalSave),
+        ),
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+            child: FilledButton(
+              onPressed: _saving ? null : _save,
+              child: _saving
+                  ? const SizedBox(
+                      height: 22,
+                      width: 22,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Text(l10n.journalSave),
+            ),
           ),
         ),
       ),

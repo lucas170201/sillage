@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sillage/core/theme/sillage_motion.dart';
 import 'package:sillage/data/substances/substance_providers.dart';
 import 'package:sillage/features/substances/substance_detail_screen.dart';
 import 'package:sillage/l10n/app_localizations.dart';
@@ -15,27 +16,23 @@ class SubstancesScreen extends ConsumerWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(title: Text(l10n.substancesTitle)),
       body: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
             child: TextField(
               decoration: InputDecoration(
                 hintText: l10n.substancesSearch,
                 prefixIcon: const Icon(Icons.search),
-                filled: true,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
-                  borderSide: BorderSide.none,
-                ),
               ),
               onChanged: (v) =>
                   ref.read(substanceQueryProvider.notifier).setQuery(v),
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Align(
               alignment: Alignment.centerLeft,
               child: meta.when(
@@ -49,7 +46,9 @@ class SubstancesScreen extends ConsumerWidget {
                 ),
                 data: (c) => Text(
                   '${l10n.substancesAttribution} · ${c.substances.length} · v${c.version}',
-                  style: theme.textTheme.bodySmall,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurface.withValues(alpha: 0.62),
+                  ),
                 ),
               ),
             ),
@@ -64,36 +63,63 @@ class SubstancesScreen extends ConsumerWidget {
                   return Center(child: Text(l10n.substancesEmpty));
                 }
                 return ListView.separated(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                  physics: const BouncingScrollPhysics(),
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
                   itemCount: items.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 8),
+                  separatorBuilder: (_, _) => Divider(
+                    height: 1,
+                    color: theme.colorScheme.onSurface.withValues(alpha: 0.07),
+                  ),
                   itemBuilder: (context, index) {
                     final s = items[index];
-                    return ListTile(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      tileColor: theme.cardTheme.color,
-                      title: Text(s.name),
-                      subtitle: Text(
-                        [
-                          if (s.classes.isNotEmpty) s.classes.take(2).join(', '),
-                          if (s.commonNames.isNotEmpty)
-                            s.commonNames.take(2).join(', '),
-                        ].where((e) => e.isNotEmpty).join(' · '),
-                      ),
-                      trailing: const Icon(Icons.chevron_right),
+                    final subtitle = [
+                      if (s.classes.isNotEmpty) s.classes.take(2).join(', '),
+                      if (s.commonNames.isNotEmpty)
+                        s.commonNames.take(2).join(', '),
+                    ].where((e) => e.isNotEmpty).join(' · ');
+                    return InkWell(
+                      borderRadius: BorderRadius.circular(12),
                       onTap: () async {
                         final detail =
                             await ref.read(substanceRepoProvider).byId(s.id);
                         if (detail == null || !context.mounted) return;
                         await Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) =>
-                                SubstanceDetailScreen(substance: detail),
+                          SillageMotion.fadeSlideRoute(
+                            page: SubstanceDetailScreen(substance: detail),
                           ),
                         );
                       },
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    s.name,
+                                    style: theme.textTheme.titleMedium
+                                        ?.copyWith(fontSize: 18),
+                                  ),
+                                  if (subtitle.isNotEmpty) ...[
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      subtitle,
+                                      style: theme.textTheme.bodyMedium,
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ),
+                            Icon(
+                              Icons.chevron_right,
+                              color: theme.colorScheme.onSurface
+                                  .withValues(alpha: 0.35),
+                            ),
+                          ],
+                        ),
+                      ),
                     );
                   },
                 );

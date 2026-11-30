@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:sillage/core/widgets/sillage_atmosphere.dart';
 import 'package:sillage/data/substances/substance_models.dart';
 import 'package:sillage/l10n/app_localizations.dart';
 
@@ -12,10 +13,14 @@ class SubstanceDetailScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
 
-    return Scaffold(
+    return SillageAtmosphere(
+      intensity: 0.8,
+      child: Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(title: Text(substance.name)),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        physics: const BouncingScrollPhysics(),
+        padding: const EdgeInsets.fromLTRB(24, 8, 24, 40),
         children: [
           if (substance.classes.isNotEmpty)
             Wrap(
@@ -117,6 +122,7 @@ class SubstanceDetailScreen extends StatelessWidget {
           ),
         ],
       ),
+    ),
     );
   }
 }

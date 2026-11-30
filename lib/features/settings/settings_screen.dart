@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sillage/core/theme/sillage_motion.dart';
 import 'package:sillage/data/journal/journal_providers.dart';
 import 'package:sillage/features/settings/credits_screen.dart';
 import 'package:sillage/l10n/app_localizations.dart';
@@ -13,55 +14,59 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
 
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(title: Text(l10n.settingsTitle)),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        physics: const BouncingScrollPhysics(),
+        padding: const EdgeInsets.fromLTRB(24, 8, 24, 40),
         children: [
-          _Section(
-            title: l10n.settingsPrivacyTitle,
-            body: l10n.settingsPrivacyBody,
-          ),
-          const SizedBox(height: 12),
-          _Section(
-            title: l10n.settingsBackupTitle,
-            body: l10n.settingsBackupBody,
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                FilledButton.tonal(
-                  onPressed: () => _exportJson(context, ref),
-                  child: Text(l10n.settingsExport),
-                ),
-                OutlinedButton(
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(l10n.comingSoon)),
-                    );
-                  },
-                  child: Text(l10n.settingsImport),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 12),
-          _Section(
-            title: l10n.settingsCreditsTitle,
-            body: l10n.settingsCreditsBody,
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: FilledButton.tonal(
+          Text(l10n.settingsPrivacyTitle, style: theme.textTheme.titleLarge),
+          const SizedBox(height: 8),
+          Text(l10n.settingsPrivacyBody, style: theme.textTheme.bodyLarge),
+          const SizedBox(height: 28),
+          Divider(color: theme.colorScheme.onSurface.withValues(alpha: 0.08)),
+          const SizedBox(height: 24),
+          Text(l10n.settingsBackupTitle, style: theme.textTheme.titleLarge),
+          const SizedBox(height: 8),
+          Text(l10n.settingsBackupBody, style: theme.textTheme.bodyLarge),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              FilledButton.tonal(
+                onPressed: () => _exportJson(context, ref),
+                child: Text(l10n.settingsExport),
+              ),
+              OutlinedButton(
                 onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const CreditsScreen(),
-                    ),
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(l10n.comingSoon)),
                   );
                 },
-                child: Text(l10n.settingsOpenCredits),
+                child: Text(l10n.settingsImport),
               ),
+            ],
+          ),
+          const SizedBox(height: 28),
+          Divider(color: theme.colorScheme.onSurface.withValues(alpha: 0.08)),
+          const SizedBox(height: 24),
+          Text(l10n.settingsCreditsTitle, style: theme.textTheme.titleLarge),
+          const SizedBox(height: 8),
+          Text(l10n.settingsCreditsBody, style: theme.textTheme.bodyLarge),
+          const SizedBox(height: 16),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: FilledButton(
+              onPressed: () {
+                Navigator.of(context).push(
+                  SillageMotion.fadeSlideRoute(page: const CreditsScreen()),
+                );
+              },
+              child: Text(l10n.settingsOpenCredits),
             ),
           ),
         ],
@@ -82,47 +87,6 @@ class SettingsScreen extends ConsumerWidget {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('${l10n.settingsExport}: clipboard ($expCount exp.)'),
-      ),
-    );
-  }
-}
-
-class _Section extends StatelessWidget {
-  const _Section({
-    required this.title,
-    required this.body,
-    this.child,
-  });
-
-  final String title;
-  final String body;
-  final Widget? child;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: theme.cardTheme.color,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: theme.colorScheme.onSurface.withValues(alpha: 0.06),
-        ),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title, style: theme.textTheme.titleLarge),
-            const SizedBox(height: 8),
-            Text(body, style: theme.textTheme.bodyMedium),
-            if (child != null) ...[
-              const SizedBox(height: 12),
-              child!,
-            ],
-          ],
-        ),
       ),
     );
   }
