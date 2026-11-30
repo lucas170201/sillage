@@ -203,7 +203,7 @@ abstract class AppLocalizations {
   /// No description provided for @substancesEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Substance catalogue will load here (PsychonautWiki data).'**
+  /// **'No substances match your search.'**
   String get substancesEmpty;
 
   /// No description provided for @substancesAttribution.
@@ -211,6 +211,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Substance data © PsychonautWiki contributors (CC BY 4.0)'**
   String get substancesAttribution;
+
+  /// No description provided for @substanceDetailDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference ranges only — not a dosage calculator or medical advice. Everyone reacts differently.'**
+  String get substanceDetailDisclaimer;
+
+  /// No description provided for @substanceSectionSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get substanceSectionSummary;
+
+  /// No description provided for @substanceSectionRoutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Routes of administration'**
+  String get substanceSectionRoutes;
+
+  /// No description provided for @substanceSectionDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose ranges'**
+  String get substanceSectionDose;
+
+  /// No description provided for @substanceSectionDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get substanceSectionDuration;
+
+  /// No description provided for @substanceSectionInteractions.
+  ///
+  /// In en, this message translates to:
+  /// **'Interactions'**
+  String get substanceSectionInteractions;
+
+  /// No description provided for @substanceSectionTolerance.
+  ///
+  /// In en, this message translates to:
+  /// **'Tolerance'**
+  String get substanceSectionTolerance;
+
+  /// No description provided for @substanceSectionEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'Effects'**
+  String get substanceSectionEffects;
+
+  /// No description provided for @substanceDangerous.
+  ///
+  /// In en, this message translates to:
+  /// **'Dangerous'**
+  String get substanceDangerous;
+
+  /// No description provided for @substanceUnsafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsafe'**
+  String get substanceUnsafe;
+
+  /// No description provided for @substanceUncertain.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncertain'**
+  String get substanceUncertain;
+
+  /// No description provided for @substanceThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Threshold'**
+  String get substanceThreshold;
+
+  /// No description provided for @substanceLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get substanceLight;
+
+  /// No description provided for @substanceCommon.
+  ///
+  /// In en, this message translates to:
+  /// **'Common'**
+  String get substanceCommon;
+
+  /// No description provided for @substanceStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get substanceStrong;
+
+  /// No description provided for @substanceHeavy.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy'**
+  String get substanceHeavy;
+
+  /// No description provided for @substanceOnset.
+  ///
+  /// In en, this message translates to:
+  /// **'Onset'**
+  String get substanceOnset;
+
+  /// No description provided for @substanceComeup.
+  ///
+  /// In en, this message translates to:
+  /// **'Comeup'**
+  String get substanceComeup;
+
+  /// No description provided for @substancePeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak'**
+  String get substancePeak;
+
+  /// No description provided for @substanceOffset.
+  ///
+  /// In en, this message translates to:
+  /// **'Offset'**
+  String get substanceOffset;
+
+  /// No description provided for @substanceTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get substanceTotal;
+
+  /// No description provided for @substanceAfterglow.
+  ///
+  /// In en, this message translates to:
+  /// **'Afterglow'**
+  String get substanceAfterglow;
+
+  /// No description provided for @substanceNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data for this section.'**
+  String get substanceNoData;
+
+  /// No description provided for @substanceAlsoKnownAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Also known as'**
+  String get substanceAlsoKnownAs;
 
   /// No description provided for @settingsTitle.
   ///

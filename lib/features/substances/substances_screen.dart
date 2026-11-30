@@ -2,9 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sillage/data/substances/substance_models.dart';
 import 'package:sillage/data/substances/substance_repository.dart';
+import 'package:sillage/features/substances/substance_detail_screen.dart';
 import 'package:sillage/l10n/app_localizations.dart';
 
-final _substanceRepoProvider = Provider((ref) => SubstanceRepository());
+final substanceRepoProvider = Provider((ref) => SubstanceRepository());
 
 class SubstanceQuery extends Notifier<String> {
   @override
@@ -16,10 +17,15 @@ class SubstanceQuery extends Notifier<String> {
 final substanceQueryProvider =
     NotifierProvider<SubstanceQuery, String>(SubstanceQuery.new);
 
-final _substanceSearchProvider =
+final substanceSearchProvider =
     FutureProvider.autoDispose<List<SubstanceSummary>>((ref) {
   final q = ref.watch(substanceQueryProvider);
-  return ref.watch(_substanceRepoProvider).search(q);
+  return ref.watch(substanceRepoProvider).search(q);
+});
+
+final substanceCatalogueMetaProvider =
+    FutureProvider.autoDispose<SubstanceCatalogue>((ref) {
+  return ref.watch(substanceRepoProvider).load();
 });
 
 class SubstancesScreen extends ConsumerWidget {
@@ -28,7 +34,8 @@ class SubstancesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final results = ref.watch(_substanceSearchProvider);
+    final results = ref.watch(substanceSearchProvider);
+    final meta = ref.watch(substanceCatalogueMetaProvider);
     final theme = Theme.of(context);
 
     return Scaffold(
@@ -55,9 +62,19 @@ class SubstancesScreen extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Align(
               alignment: Alignment.centerLeft,
-              child: Text(
-                l10n.substancesAttribution,
-                style: theme.textTheme.bodySmall,
+              child: meta.when(
+                loading: () => Text(
+                  l10n.substancesAttribution,
+                  style: theme.textTheme.bodySmall,
+                ),
+                error: (_, _) => Text(
+                  l10n.substancesAttribution,
+                  style: theme.textTheme.bodySmall,
+                ),
+                data: (c) => Text(
+                  '${l10n.substancesAttribution} · ${c.substances.length} · v${c.version}',
+                  style: theme.textTheme.bodySmall,
+                ),
               ),
             ),
           ),
@@ -84,11 +101,23 @@ class SubstancesScreen extends ConsumerWidget {
                       title: Text(s.name),
                       subtitle: Text(
                         [
-                          if (s.classes.isNotEmpty) s.classes.join(', '),
+                          if (s.classes.isNotEmpty) s.classes.take(2).join(', '),
                           if (s.commonNames.isNotEmpty)
-                            s.commonNames.take(3).join(', '),
+                            s.commonNames.take(2).join(', '),
                         ].where((e) => e.isNotEmpty).join(' · '),
                       ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () async {
+                        final detail =
+                            await ref.read(substanceRepoProvider).byId(s.id);
+                        if (detail == null || !context.mounted) return;
+                        await Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) =>
+                                SubstanceDetailScreen(substance: detail),
+                          ),
+                        );
+                      },
                     );
                   },
                 );

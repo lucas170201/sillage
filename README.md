@@ -41,6 +41,15 @@ flutter test
 flutter run
 ```
 
+### Refresh substance catalogue
+
+```bash
+python3 tool/fetch_substances.py
+```
+
+This downloads PsychonautWiki semantic data (CC BY 4.0) into
+`assets/substances/catalogue.json`. See `NOTICE`.
+
 ### Publish this repo to GitHub (maintainer)
 
 1. Authenticate the GitHub CLI: `gh auth login`
