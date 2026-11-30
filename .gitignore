@@ -11,38 +11,82 @@
 .svn/
 .swiftpm/
 migrate_working_dir/
+*.tmp
+*.bak
+*~
 
-# IntelliJ related
+# IntelliJ / Android Studio / VS Code
 *.iml
 *.ipr
 *.iws
 .idea/
+.vscode/
+*.code-workspace
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
-
-# Flutter/Dart/Pub related
+# Flutter / Dart
 **/doc/api/
 **/ios/Flutter/.last_build_id
 .dart_tool/
+.flutter-plugins
 .flutter-plugins-dependencies
+.packages
 .pub-cache/
 .pub/
 /build/
 /coverage/
+.widget_preview/
 
-# Symbolication related
+# Symbolication / obfuscation
 app.*.symbols
-
-# Obfuscation related
 app.*.map.json
 
-# Android Studio will place build artifacts here
+# Android — never commit local SDK paths or signing material
 /android/app/debug
 /android/app/profile
 /android/app/release
+/android/local.properties
+**/local.properties
+*.jks
+*.keystore
+key.properties
+keystore.properties
+**/google-services.json
+**/GoogleService-Info.plist
+play-store-credentials.json
+*.pepk
 
-# Widget Preview related
-.widget_preview/
+# iOS — signing & secrets
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/ephemeral/
+**/ios/ServiceDefinitions.json
+**/ios/Runner/GoogleService-Info.plist
+*.mobileprovision
+*.p12
+*.cer
+AuthKey_*.p8
+
+# Environment / secrets (belt and suspenders)
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+credentials.json
+secrets/
+.secrets/
+
+# FVM / tool caches
+.fvm/
+.fvmrc
+
+# Test / coverage dumps
+coverage/
+test/coverage/
+*.lcov
+
+# OS
+Thumbs.db
+Desktop.ini

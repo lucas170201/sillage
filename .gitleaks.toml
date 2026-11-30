@@ -1,0 +1,12 @@
+title = "Sillage"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Benign paths"
+paths = [
+  '''LICENSE''',
+  '''NOTICE''',
+  '''\.gitleaks\.toml''',
+]
