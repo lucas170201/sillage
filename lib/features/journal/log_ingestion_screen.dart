@@ -9,17 +9,20 @@ import 'package:sillage/features/journal/route_options.dart';
 import 'package:sillage/features/journal/substance_picker_sheet.dart';
 import 'package:sillage/l10n/app_localizations.dart';
 
-/// Fast log flow: pick substance → ROA / dose / time → save (<30s).
+/// Fast log: pick substance → Save (defaults). Options stay collapsed.
 class LogIngestionScreen extends ConsumerStatefulWidget {
   const LogIngestionScreen({
     super.key,
     this.experienceId,
     this.initialSubstance,
+    this.openPickerOnStart = false,
   });
 
-  /// When null, creates a new experience with the first ingestion.
   final String? experienceId;
   final SubstanceSummary? initialSubstance;
+
+  /// When true (new experience from FAB), open the picker immediately.
+  final bool openPickerOnStart;
 
   @override
   ConsumerState<LogIngestionScreen> createState() => _LogIngestionScreenState();
@@ -34,6 +37,7 @@ class _LogIngestionScreenState extends ConsumerState<LogIngestionScreen> {
   final _doseController = TextEditingController();
   final _notesController = TextEditingController();
   bool _saving = false;
+  bool _showOptions = false;
   String? _error;
 
   @override
@@ -42,6 +46,8 @@ class _LogIngestionScreenState extends ConsumerState<LogIngestionScreen> {
     if (widget.initialSubstance != null) {
       _substance = widget.initialSubstance;
       WidgetsBinding.instance.addPostFrameCallback((_) => _loadDetail());
+    } else if (widget.openPickerOnStart) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _pickSubstance());
     }
   }
 
@@ -72,7 +78,13 @@ class _LogIngestionScreenState extends ConsumerState<LogIngestionScreen> {
 
   Future<void> _pickSubstance() async {
     final picked = await showSubstancePicker(context);
-    if (picked == null || !mounted) return;
+    if (!mounted) return;
+    if (picked == null) {
+      if (widget.openPickerOnStart && _substance == null) {
+        Navigator.of(context).pop();
+      }
+      return;
+    }
     setState(() {
       _substance = picked;
       _detail = null;
@@ -195,10 +207,16 @@ class _LogIngestionScreenState extends ConsumerState<LogIngestionScreen> {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final isNew = widget.experienceId == null;
-    final timeLabel = DateFormat.yMMMd().add_Hm().format(_takenAt);
+    final timeLabel = DateFormat.Hm().format(_takenAt);
+    final summary = [
+      _route,
+      timeLabel,
+      if (_doseController.text.trim().isNotEmpty)
+        '${_doseController.text.trim()} $_unit',
+    ].join(' · ');
 
     return SillageAtmosphere(
-      intensity: 0.85,
+      intensity: 0.45,
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: AppBar(
@@ -206,157 +224,161 @@ class _LogIngestionScreenState extends ConsumerState<LogIngestionScreen> {
         ),
         body: ListView(
           physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(24, 8, 24, 120),
+          padding: const EdgeInsets.fromLTRB(24, 12, 24, 120),
           children: [
             Text(
-              l10n.journalLogHint,
-              style: theme.textTheme.bodyLarge?.copyWith(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.72),
-              ),
+              l10n.journalSubstance,
+              style: theme.textTheme.titleMedium,
             ),
-            const SizedBox(height: 28),
-            Text(l10n.journalSubstance, style: theme.textTheme.titleLarge),
             const SizedBox(height: 10),
-            InkWell(
-              borderRadius: BorderRadius.circular(16),
-              onTap: _saving ? null : _pickSubstance,
-              child: Ink(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.04),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 18,
+            SizedBox(
+              height: 64,
+              child: OutlinedButton(
+                style: OutlinedButton.styleFrom(
+                  alignment: Alignment.centerLeft,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  side: BorderSide(
+                    color: theme.colorScheme.onSurface.withValues(alpha: 0.12),
                   ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.science_outlined,
-                        color: theme.colorScheme.primary,
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          _substance?.name ?? l10n.journalPickSubstance,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontSize: 18,
-                            color: _substance == null
-                                ? theme.colorScheme.onSurface.withValues(
-                                    alpha: 0.45,
-                                  )
-                                : null,
-                          ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ),
+                onPressed: _saving ? null : _pickSubstance,
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.science_outlined,
+                      color: theme.colorScheme.primary,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        _substance?.name ?? l10n.journalPickSubstance,
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          fontSize: 20,
+                          color: _substance == null
+                              ? theme.colorScheme.onSurface.withValues(
+                                  alpha: 0.45,
+                                )
+                              : null,
                         ),
                       ),
-                      Icon(
-                        Icons.chevron_right,
-                        color: theme.colorScheme.onSurface.withValues(
-                          alpha: 0.35,
-                        ),
+                    ),
+                    const Icon(Icons.chevron_right),
+                  ],
+                ),
+              ),
+            ),
+            if (_substance != null) ...[
+              const SizedBox(height: 16),
+              Text(
+                summary,
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                l10n.journalDoseReferenceOnly,
+                style: theme.textTheme.bodySmall,
+              ),
+              const SizedBox(height: 20),
+              TextButton(
+                onPressed: _saving
+                    ? null
+                    : () => setState(() => _showOptions = !_showOptions),
+                child: Text(
+                  _showOptions ? l10n.journalHideOptions : l10n.journalMoreOptions,
+                ),
+              ),
+            ],
+            if (_showOptions && _substance != null) ...[
+              const SizedBox(height: 8),
+              Text(l10n.journalRoute, style: theme.textTheme.titleMedium),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final route in _routes.take(8))
+                    ChoiceChip(
+                      label: Text(route),
+                      selected: _route == route,
+                      onSelected: _saving
+                          ? null
+                          : (_) => setState(() {
+                                _route = route;
+                                final match = _detail?.roas
+                                    .where((r) => r.name == route)
+                                    .toList();
+                                final units = match != null && match.isNotEmpty
+                                    ? match.first.dose?.units
+                                    : null;
+                                if (units != null && units.trim().isNotEmpty) {
+                                  _unit = units.trim();
+                                }
+                              }),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              Text(l10n.journalDose, style: theme.textTheme.titleMedium),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    flex: 2,
+                    child: TextField(
+                      controller: _doseController,
+                      enabled: !_saving,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
                       ),
-                    ],
+                      decoration: InputDecoration(hintText: l10n.journalDoseHint),
+                      onChanged: (_) => setState(() {}),
+                    ),
                   ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: DropdownButtonFormField<String>(
+                      // ignore: deprecated_member_use
+                      value: _units.contains(_unit) ? _unit : _units.first,
+                      items: [
+                        for (final u in _units)
+                          DropdownMenuItem(value: u, child: Text(u)),
+                      ],
+                      onChanged: _saving
+                          ? null
+                          : (v) {
+                              if (v != null) setState(() => _unit = v);
+                            },
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              Text(l10n.journalTime, style: theme.textTheme.titleMedium),
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: FilledButton.tonalIcon(
+                  onPressed: _saving ? null : _pickDateTime,
+                  icon: const Icon(Icons.schedule),
+                  label: Text(DateFormat.yMMMd().add_Hm().format(_takenAt)),
                 ),
               ),
-            ),
-            const SizedBox(height: 28),
-            Text(l10n.journalRoute, style: theme.textTheme.titleLarge),
-            const SizedBox(height: 10),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final route in _routes.take(12))
-                  ChoiceChip(
-                    label: Text(route),
-                    selected: _route == route,
-                    selectedColor: theme.colorScheme.primary,
-                    labelStyle: TextStyle(
-                      color: _route == route
-                          ? theme.colorScheme.onPrimary
-                          : theme.colorScheme.onSurface,
-                      fontWeight: FontWeight.w600,
-                    ),
-                    onSelected: _saving
-                        ? null
-                        : (_) => setState(() {
-                              _route = route;
-                              final match = _detail?.roas
-                                  .where((r) => r.name == route)
-                                  .toList();
-                              final units = match != null && match.isNotEmpty
-                                  ? match.first.dose?.units
-                                  : null;
-                              if (units != null && units.trim().isNotEmpty) {
-                                _unit = units.trim();
-                              }
-                            }),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 28),
-            Text(l10n.journalDose, style: theme.textTheme.titleLarge),
-            const SizedBox(height: 10),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  flex: 2,
-                  child: TextField(
-                    controller: _doseController,
-                    enabled: !_saving,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
-                    decoration: InputDecoration(hintText: l10n.journalDoseHint),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: DropdownButtonFormField<String>(
-                    // ignore: deprecated_member_use
-                    value: _units.contains(_unit) ? _unit : _units.first,
-                    items: [
-                      for (final u in _units)
-                        DropdownMenuItem(value: u, child: Text(u)),
-                    ],
-                    onChanged: _saving
-                        ? null
-                        : (v) {
-                            if (v != null) setState(() => _unit = v);
-                          },
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(
-              l10n.journalDoseReferenceOnly,
-              style: theme.textTheme.bodySmall,
-            ),
-            const SizedBox(height: 28),
-            Text(l10n.journalTime, style: theme.textTheme.titleLarge),
-            const SizedBox(height: 10),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: FilledButton.tonalIcon(
-                onPressed: _saving ? null : _pickDateTime,
-                icon: const Icon(Icons.schedule),
-                label: Text(timeLabel),
+              const SizedBox(height: 20),
+              Text(l10n.journalNotes, style: theme.textTheme.titleMedium),
+              const SizedBox(height: 8),
+              TextField(
+                controller: _notesController,
+                enabled: !_saving,
+                minLines: 2,
+                maxLines: 4,
+                decoration: InputDecoration(hintText: l10n.journalNotesHint),
               ),
-            ),
-            const SizedBox(height: 28),
-            Text(l10n.journalNotes, style: theme.textTheme.titleLarge),
-            const SizedBox(height: 10),
-            TextField(
-              controller: _notesController,
-              enabled: !_saving,
-              minLines: 2,
-              maxLines: 4,
-              decoration: InputDecoration(hintText: l10n.journalNotesHint),
-            ),
+            ],
             if (_error != null) ...[
               const SizedBox(height: 16),
               Text(
@@ -371,15 +393,18 @@ class _LogIngestionScreenState extends ConsumerState<LogIngestionScreen> {
         bottomNavigationBar: SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
-            child: FilledButton(
-              onPressed: _saving ? null : _save,
-              child: _saving
-                  ? const SizedBox(
-                      height: 22,
-                      width: 22,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : Text(l10n.journalSave),
+            child: SizedBox(
+              height: 56,
+              child: FilledButton(
+                onPressed: _saving || _substance == null ? null : _save,
+                child: _saving
+                    ? const SizedBox(
+                        height: 22,
+                        width: 22,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(l10n.journalSave),
+              ),
             ),
           ),
         ),

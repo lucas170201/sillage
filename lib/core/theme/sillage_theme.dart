@@ -133,9 +133,10 @@ ThemeData buildSillageTheme({required Brightness brightness}) {
       style: FilledButton.styleFrom(
         backgroundColor: isDark ? base.primary : SillageColors.tideDeep,
         foregroundColor: isDark ? base.onPrimary : SillageColors.foam,
+        minimumSize: const Size.fromHeight(56),
         padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
-        textStyle: textTheme.labelLarge,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        textStyle: textTheme.labelLarge?.copyWith(fontSize: 16),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(

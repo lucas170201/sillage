@@ -39,6 +39,8 @@
   "journalNeedSubstance": "Choisis une substance pour continuer.",
   "journalInvalidDose": "Entre un nombre valide pour la dose, ou laisse vide.",
   "journalLogHint": "Log rapide — substance, voie, dose optionnelle, heure. Tout reste sur ce téléphone.",
+  "journalMoreOptions": "Plus d’options",
+  "journalHideOptions": "Masquer les options",
   "journalDetailDisclaimer": "Notes personnelles uniquement. Pas un avis médical. Les plages de la fiche Substances ne sont pas un calculateur de dose.",
   "journalIngestionCount": "{count, plural, =1{1 ingestion} other{{count} ingestions}}",
   "@journalIngestionCount": {

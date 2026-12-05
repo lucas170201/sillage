@@ -136,6 +136,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Log rapide — substance, voie, dose optionnelle, heure. Tout reste sur ce téléphone.';
 
   @override
+  String get journalMoreOptions => 'Plus d’options';
+
+  @override
+  String get journalHideOptions => 'Masquer les options';
+
+  @override
   String get journalDetailDisclaimer =>
       'Notes personnelles uniquement. Pas un avis médical. Les plages de la fiche Substances ne sont pas un calculateur de dose.';
 

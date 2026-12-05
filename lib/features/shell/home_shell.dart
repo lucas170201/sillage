@@ -25,7 +25,7 @@ class _HomeShellState extends State<HomeShell> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return SillageAtmosphere(
-      intensity: 0.7,
+      intensity: 0.4,
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: IndexedStack(index: _index, children: _pages),

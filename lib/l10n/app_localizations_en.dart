@@ -136,6 +136,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Quick log — substance, route, optional dose, time. Everything stays on this phone.';
 
   @override
+  String get journalMoreOptions => 'More options';
+
+  @override
+  String get journalHideOptions => 'Hide options';
+
+  @override
   String get journalDetailDisclaimer =>
       'Personal notes only. Not medical advice. Reference ranges in the Substances tab are not a dosage calculator.';
 

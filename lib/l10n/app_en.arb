@@ -39,6 +39,8 @@
   "journalNeedSubstance": "Pick a substance to continue.",
   "journalInvalidDose": "Enter a valid number for the dose, or leave it empty.",
   "journalLogHint": "Quick log — substance, route, optional dose, time. Everything stays on this phone.",
+  "journalMoreOptions": "More options",
+  "journalHideOptions": "Hide options",
   "journalDetailDisclaimer": "Personal notes only. Not medical advice. Reference ranges in the Substances tab are not a dosage calculator.",
   "journalIngestionCount": "{count, plural, =1{1 ingestion} other{{count} ingestions}}",
   "@journalIngestionCount": {
